@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T_j=j(j+1)/2$ and define the rational formal power series\n$$\nF(x)=\\sum_{j\\ge0}(2j+1)3^j(-x)^{T_j}.\n$$",
+      "id": "triangular-series",
+      "lean_fragment": "noncomputable def balaA193237Series : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ j ∈ Finset.range (m + 1),\n      if j * (j + 1) / 2 = m then\n        ((2 * j + 1 : ℕ) : ℚ) * 3 ^ j * (-1) ^ (j * (j + 1) / 2)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ and $A(x)^3F(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "def balaA193237IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧ A ^ 3 * balaA193237Series = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ and $A(x)^3F(x)=1$.",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, balaA193237IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such series, all coefficients $a(m)=[x^m]A(x)$ are integers",
+      "id": "integral-coefficients",
+      "lean_fragment": "∀ A : PowerSeries ℚ, balaA193237IsGF A →\n      ∃ a : ℕ → ℤ,\n        (∀ m : ℕ, coeff m A = (a m : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $j,m,n$ are nonnegative integers.",
+      "id": "natural-indices",
+      "lean_fragment": "∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4) ∧ (7 : ℤ) ∣ a (7 * n + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Divisibility is over $\\mathbb{Z}$.",
+      "id": "integer-divisibility",
+      "lean_fragment": "∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4) ∧ (7 : ℤ) ∣ a (7 * n + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(5n+4)\\equiv0\\pmod{5},\\qquad a(7n+5)\\equiv0\\pmod{7}.",
+      "id": "a193237-mod-5",
+      "lean_fragment": "∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(5n+4)\\equiv0\\pmod{5},\\qquad a(7n+5)\\equiv0\\pmod{7}.",
+      "id": "a193237-mod-7",
+      "lean_fragment": "∧ (7 : ℤ) ∣ a (7 * n + 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18c84b122525c976dafe3f5c647bdc1b97cd8c80",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the rational formal series coefficient by coefficient. It requires a normalized solution to exist, identifies the coefficients of each such solution with a single integer sequence, and asserts both divisibilities for every nonnegative index.",
+      "credit": "Paul D. Hanna contributed OEIS A193237 on July 18, 2011. Peter Bala signed the two conjectures on February 26, 2021. The later formal proof is credited to the cited TrureTuring declaration.",
+      "motivation": "Bala singled out two progressions on which coefficients of the normalized reciprocal cube root of the A193237 triangular series vanish modulo the respective primes. The OEIS entry records checks through n = 200. The conjectures quantify over all nonnegative n.",
+      "statement": "Let $T_j=j(j+1)/2$ and define the rational formal power series\n$$\nF(x)=\\sum_{j\\ge0}(2j+1)3^j(-x)^{T_j}.\n$$\nThere exists a series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ and $A(x)^3F(x)=1$. For every such series, all coefficients $a(m)=[x^m]A(x)$ are integers, and for every $n\\ge0$,\n$$\na(5n+4)\\equiv0\\pmod{5},\\qquad a(7n+5)\\equiv0\\pmod{7}.\n$$",
+      "title": "Bala’s modulo 5 and modulo 7 conjectures for OEIS A193237"
+    },
+    "zh": {
+      "contribution": "目标逐项定义有理系数形式幂级数，要求归一化解存在，并要求每个归一化解的全部系数来自同一条整数序列，且这条序列对所有非负下标满足两条整除关系。",
+      "credit": "Paul D. Hanna 于 2011 年 7 月 18 日贡献 OEIS A193237 条目。Peter Bala 于 2021 年 2 月 26 日署名提出两条猜想。后续形式化证明归于所引的 TrureTuring 声明。",
+      "motivation": "Bala 指出了两类下标，在这些下标上，A193237 的归一化倒数立方根的系数分别模 5 和模 7 为零。OEIS 记载检验至 n = 200。猜想对每个非负整数 n 作断言。",
+      "statement": "令 $T_j=j(j+1)/2$，并定义有理系数形式幂级数\n$$\nF(x)=\\sum_{j\\ge0}(2j+1)3^j(-x)^{T_j}.\n$$\n存在 $A(x)\\in\\mathbb{Q}[[x]]$ 满足 $A(0)=1$ 和 $A(x)^3F(x)=1$。对每个满足这两个条件的 $A(x)$，其系数 $a(m)=[x^m]A(x)$ 均为整数，且对每个非负整数 $n$，\n$$\na(5n+4)\\equiv0\\pmod{5},\\qquad a(7n+5)\\equiv0\\pmod{7}.\n$$",
+      "title": "Bala 关于 OEIS A193237 的模 5 和模 7 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103122-2EA6-bala-a193237-congruences-modulo-5-and-7",
+  "review_scope": {
+    "boundary_cases": "The degree-zero inner coefficient is one and the two progressions start with a(4) and a(5) at n = 0. The source verification range through n = 200 imposes no upper bound on the proposition.",
+    "correspondence": {
+      "conclusion": "A normalized series exists. For every normalized series, one integer sequence represents all its rational coefficients and satisfies both divisibilities for every nonnegative n.",
+      "correspondence": "The coefficient definition uses (−1) raised to the triangular exponent because the source raises −x to that exponent. The integer divisibilities have the same moduli and index progressions as the signed source.",
+      "definitions": "The triangular exponent is j(j+1)/2. Each rational coefficient of F is the sum of the source weights at the corresponding triangular exponents. The ordinary coefficient of A at degree m is a(m).",
+      "hypotheses": "The universal implication assumes A is a rational formal series with constant coefficient one and A cubed times F equal to one. All indices are natural numbers.",
+      "reviewer": "site-review-fMGjUE3dnbhM8jekwiuai7MKK0qwGMkFS2PVdiJUZt4",
+      "scope": "This target combines the two independently stated A193237 congruences from the same dated line. The A193236 companion uses different series weights. The asymptotic formulas in the two entries are separate assertions.",
+      "source_statement": "The signed OEIS A193237 %F note gives the modulo 5 and modulo 7 conjectures. Entry revision 18 records the A193237 series in %N and %e and the starting index in %O."
+    },
+    "dependencies": "The source target depends on the frozen series and normalization definitions and standard Mathlib formal series and integer divisibility. The separate TrureTuring citation proves the target at a pinned commit.",
+    "domains": "The formal power series use rational coefficients. The triangular indices, coefficient indices and progression parameters lie in ℕ. The shared coefficient sequence takes values in ℤ, and both divisibilities are in ℤ.",
+    "nonvacuity": "The first conjunct explicitly requires at least one normalized rational series. Each such series has a single integer coefficient witness for all degrees and both progressions.",
+    "preparer": "site-publication-18c84b122525c976dafe3f5c647bdc1b97cd8c80",
+    "reviewer": "site-review-fMGjUE3dnbhM8jekwiuai7MKK0qwGMkFS2PVdiJUZt4",
+    "source_sha256": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669",
+    "target_digest": "6ffb3b097dc99d3b2e69b41c6fb15d3d2cb86ceee6184d09537ca2b657982165"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A193237, internal revision #18 (22 September 2025), %F beginning “Conjectures”, signed Peter Bala, 26 February 2021. The series and normalization are in %N and %e, and %O gives offset 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna contributed OEIS A193237, and Peter Bala proposed both congruences on 26 February 2021. The cited TrureTuring theorem establishes existence of a normalized rational series, integrality of the coefficients of every such series, and both congruences at all nonnegative indices.",
+    "revision": "18c84b122525c976dafe3f5c647bdc1b97cd8c80",
+    "sha256": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669"
+  },
+  "source_digest": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669",
+  "sources": {
+    "README.md": {
+      "sha256": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The series inside the reciprocal cube root in OEIS A193237.\nThe sum for degree m uses j ≤ m because j(j+1)/2 = m implies this bound. -/\nnoncomputable def balaA193237Series : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ j ∈ Finset.range (m + 1),\n      if j * (j + 1) / 2 = m then\n        ((2 * j + 1 : ℕ) : ℚ) * 3 ^ j * (-1) ^ (j * (j + 1) / 2)\n      else 0\n\n/-- The normalized reciprocal cube root has coefficient one in degree zero. -/\ndef balaA193237IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧ A ^ 3 * balaA193237Series = 1\n\n/-- Both congruences in the OEIS A193237 formula, with integral coefficients. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, balaA193237IsGF A) ∧\n    ∀ A : PowerSeries ℚ, balaA193237IsGF A →\n      ∃ a : ℕ → ℤ,\n        (∀ m : ℕ, coeff m A = (a m : ℚ)) ∧\n          ∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4) ∧ (7 : ℤ) ∣ a (7 * n + 5)\n",
+    "state": "preparing",
+    "target_digest": "6ffb3b097dc99d3b2e69b41c6fb15d3d2cb86ceee6184d09537ca2b657982165"
+  },
+  "target_id": "proposition"
+}
