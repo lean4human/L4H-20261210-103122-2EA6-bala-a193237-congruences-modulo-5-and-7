@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 0 the sum includes j = 0 and gives one. At positive j the triangular exponent is at least j, so j ≤ m includes all contributing terms.",
+      "clause": "triangular-series",
+      "conclusion": "The degree-m coefficient includes exactly the source terms at triangular exponent m, with their literal weights and signs.",
+      "definitions": "The integer triangular exponent j(j+1)/2 fixes the degree. The sign is (−1) to that exponent and the weight is (2j+1) times 3 to the power j.",
+      "dependencies": "The definition uses Mathlib PowerSeries.mk, a finite natural range, and rational arithmetic to express the ordinary coefficient sum.",
+      "hypotheses": "The series is formal with rational coefficients. The product of consecutive naturals is even, so natural division by two gives the stated exponent exactly.",
+      "nonvacuity": "Every degree has a finite coefficient expression, and the contribution at degree zero shows that the series has constant term one.",
+      "quantifiers": "For each natural degree m, the construction sums over all natural j that contribute to that degree.",
+      "scope_and_credit": "The series comes from Hanna’s A193237 %N and %e. The companion A193236 puts the sign on the summation index j and has a different degree-three coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed A193237 expansion starts with one, and the degree-zero part of the product equals one because both constant coefficients are one.",
+      "clause": "normalization",
+      "conclusion": "The formal predicate states exactly which series qualify as normalized generating functions of A193237.",
+      "definitions": "The expression A(0) is the constant coefficient. The displayed identity A cubed times F equal to one expresses the normalized reciprocal cube root in the formal series ring.",
+      "dependencies": "The predicate uses constantCoeff, ordinary multiplication and third powers of rational formal series, and the frozen definition of F.",
+      "hypotheses": "Membership in the generating-function predicate requires both constant coefficient one and the formal product identity.",
+      "nonvacuity": "The normalization is paired with an explicit existence clause for the same predicate, so the target requires a series satisfying both conditions.",
+      "quantifiers": "The predicate applies to a rational formal series A and is used for the existential witness and for every series in the universal implication.",
+      "scope_and_credit": "This normalization follows the A193237 %e expansion and reciprocal identity at lines 178 and 184 and supplies the setting for Bala’s %F conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient condition fixes the degree-zero value to the leading one exhibited in A193237.",
+      "clause": "existence",
+      "conclusion": "There exists a series realizing the reciprocal cube root interpretation in the source.",
+      "definitions": "The witness is a formal power series over the rationals and is tested by the same generating-function predicate used later.",
+      "dependencies": "The existential clause depends on PowerSeries ℚ and the frozen predicate balaA193237IsGF.",
+      "hypotheses": "The witness must have constant coefficient one and its cube multiplied by the frozen series must equal one.",
+      "nonvacuity": "Existence is a separate conjunct that must be proved even if one can establish the implication about every normalized solution.",
+      "quantifiers": "The outer existential conjunct requires at least one rational formal series with the stated normalization.",
+      "scope_and_credit": "This conjunct formalizes the existence of the generating series displayed by Hanna. Bala’s signed line supplies the two congruence conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equality applies at m = 0, where normalization forces a(0) = 1, and to every positive m.",
+      "clause": "integral-coefficients",
+      "conclusion": "Every coefficient of each normalized series is represented by an integer, including coefficients outside both specified progressions.",
+      "definitions": "The ordinary coefficient operator is coeff m A, and the equality casts the integer a m into the rational coefficient ring.",
+      "dependencies": "The clause uses Mathlib coeff and the canonical integer cast into ℚ. Both later divisibilities use this same sequence a.",
+      "hypotheses": "The coefficient witness is required for each A under the conjunction of constant coefficient one and the reciprocal cube identity.",
+      "nonvacuity": "The integral sequence is an actual witness for every normalized solution and the separate first conjunct supplies such a solution.",
+      "quantifiers": "For every normalized A there is one sequence a from ℕ to ℤ that agrees with A in every natural degree and is used in both congruences.",
+      "scope_and_credit": "The all-degree integral witness captures the sequence and ordinary coefficients of Hanna’s entry and the integer interpretation of Bala’s signed congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the two progression indices are respectively 4 and 5. At j = m = 0 the source series has constant term one.",
+      "clause": "natural-indices",
+      "conclusion": "The same two divisibility conclusions apply at every n in the domain, including all indices above the reported verification range.",
+      "definitions": "The Lean type ℕ includes zero and has the source offset. The progression indices are 5n+4 and 7n+5.",
+      "dependencies": "The source offset is %O. The frozen target uses ℕ for A’s coefficient indices, the progression quantifier and the finite sum defining F.",
+      "hypotheses": "A satisfies the normalized generating-function predicate and a represents all its ordinary coefficients. The quantifier over n has no additional restriction.",
+      "nonvacuity": "The calculation of the first two progression indices gives concrete instances of the unbounded quantifier, and the existence conjunct supplies A.",
+      "quantifiers": "Both congruences hold for every natural n, with natural degree m for coefficient extraction and natural j for the series.",
+      "scope_and_credit": "Bala’s %F gives both progressions and reports finite evidence through n = 200. Hanna’s entry records offset zero in %O.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The moduli are the positive integers five and seven, and the coefficient indices at the lower boundary are four and five.",
+      "clause": "integer-divisibility",
+      "conclusion": "Both congruences have their integer meaning, with the moduli on the divisor side and the coefficients on the dividend side.",
+      "definitions": "Integer congruence to zero modulo a positive modulus k is equivalent to k dividing the given integer. The numeral type annotations fix ℤ.",
+      "dependencies": "The Lean fragment uses integer divisibility and the integer-valued coefficient sequence bound immediately before the universal statement.",
+      "hypotheses": "The same integer coefficient witness is used for both moduli, and its cast agrees with the rational formal-series coefficients.",
+      "nonvacuity": "The integer witnesses for coefficients are required before the divisibilities, and existence supplies a normalized series to which the claims apply.",
+      "quantifiers": "Every normalized A has an integer sequence witnessing every coefficient, and both divisibilities quantify over all natural n for that sequence.",
+      "scope_and_credit": "The divisibility interpretation expresses the two zero-residue statements in the signed Bala note for A193237.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 this gives five dividing a(4). The OEIS example lists a(4) as 1125.",
+      "clause": "a193237-mod-5",
+      "conclusion": "At degree 5n+4 the coefficient is divisible by five, which is congruence to zero modulo five.",
+      "definitions": "The integer a at degree 5n+4 is the ordinary coefficient of A at that degree, interpreted via the shared integer witness.",
+      "dependencies": "The clause uses the source F, the normalized predicate and the integer coefficient witness in the surrounding Lean scope.",
+      "hypotheses": "A obeys both source normalization equations and the same integer sequence represents every rational coefficient of A.",
+      "nonvacuity": "The existential first conjunct supplies a normalized A, and the universal branch supplies its coefficient sequence.",
+      "quantifiers": "The first conjunct holds for every natural n, for the coefficient sequence of every normalized rational generating series A.",
+      "scope_and_credit": "This is the first of the two independent assertions signed by Peter Bala on February 26, 2021, in A193237 %F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 this gives seven dividing a(5). The OEIS example lists a(5) as 9261.",
+      "clause": "a193237-mod-7",
+      "conclusion": "At degree 7n+5 the coefficient is divisible by seven, which is congruence to zero modulo seven.",
+      "definitions": "The integer a at degree 7n+5 is the ordinary coefficient of A at that degree, via the cast equality for all degrees.",
+      "dependencies": "The second divisibility uses the same frozen series, normalized predicate and integer sequence as the first divisibility.",
+      "hypotheses": "The same normalization predicate and integer coefficient witness apply to this clause and the modulo-five clause.",
+      "nonvacuity": "A normalized generating series is required to exist and its coefficients have an integer witness for this progression.",
+      "quantifiers": "The second conjunct uses the same universal natural n and the same coefficient sequence of each normalized A.",
+      "scope_and_credit": "This is the second assertion signed by Peter Bala in the same A193237 %F note. Its residue and modulus match the second Lean conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e14d201155507a005ccdf76c9332cf85de6e0457bd0ddf8ab2b6244d2dad713",
+  "repository": "lean4human/L4H-20261210-103122-2EA6-bala-a193237-congruences-modulo-5-and-7",
+  "reviewer_operation": "site-review-fMGjUE3dnbhM8jekwiuai7MKK0qwGMkFS2PVdiJUZt4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete signed Bala note in A193237 revision 18, saved HTML line 175, has two clauses. Both progressions and their moduli appear in the README and in the universal Lean conclusion. Lines 157, 178 and 184 supply the reciprocal cube root and its constant term and line 205 supplies offset zero. The existence conjunct and the integer coefficient witness make those generating-function and congruence conventions explicit. The finite checks are background. The separately signed asymptotic at line 172 and the different series in A193236 have distinct source coordinates.",
+  "source_digest": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669",
+  "target_id": "proposition"
+}

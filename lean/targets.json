@@ -24,6 +24,30 @@
           "value": "这两条同余分别指出了在哪些下标剩余类上，倒数立方根的系数模 5 或模 7 恒为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero inner coefficient is one and the two progressions start with a(4) and a(5) at n = 0. The source verification range through n = 200 imposes no upper bound on the proposition.",
+        "correspondence": {
+          "conclusion": "A normalized series exists. For every normalized series, one integer sequence represents all its rational coefficients and satisfies both divisibilities for every nonnegative n.",
+          "correspondence": "The coefficient definition uses (−1) raised to the triangular exponent because the source raises −x to that exponent. The integer divisibilities have the same moduli and index progressions as the signed source.",
+          "definitions": "The triangular exponent is j(j+1)/2. Each rational coefficient of F is the sum of the source weights at the corresponding triangular exponents. The ordinary coefficient of A at degree m is a(m).",
+          "hypotheses": "The universal implication assumes A is a rational formal series with constant coefficient one and A cubed times F equal to one. All indices are natural numbers.",
+          "reviewer": "site-review-fMGjUE3dnbhM8jekwiuai7MKK0qwGMkFS2PVdiJUZt4",
+          "scope": "This target combines the two independently stated A193237 congruences from the same dated line. The A193236 companion uses different series weights. The asymptotic formulas in the two entries are separate assertions.",
+          "source_statement": "The signed OEIS A193237 %F note gives the modulo 5 and modulo 7 conjectures. Entry revision 18 records the A193237 series in %N and %e and the starting index in %O."
+        },
+        "dependencies": "The source target depends on the frozen series and normalization definitions and standard Mathlib formal series and integer divisibility. The separate TrureTuring citation proves the target at a pinned commit.",
+        "domains": "The formal power series use rational coefficients. The triangular indices, coefficient indices and progression parameters lie in ℕ. The shared coefficient sequence takes values in ℤ, and both divisibilities are in ℤ.",
+        "evidence": {
+          "audit_sha256": "293efc734439344146d6e2601dc51b3d94aa0707b2b830da3ee73e860fdaea46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e14d201155507a005ccdf76c9332cf85de6e0457bd0ddf8ab2b6244d2dad713"
+        },
+        "nonvacuity": "The first conjunct explicitly requires at least one normalized rational series. Each such series has a single integer coefficient witness for all degrees and both progressions.",
+        "preparer": "site-publication-18c84b122525c976dafe3f5c647bdc1b97cd8c80",
+        "reviewer": "site-review-fMGjUE3dnbhM8jekwiuai7MKK0qwGMkFS2PVdiJUZt4",
+        "source_sha256": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669",
+        "target_digest": "6ffb3b097dc99d3b2e69b41c6fb15d3d2cb86ceee6184d09537ca2b657982165"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "18c84b122525c976dafe3f5c647bdc1b97cd8c80",
         "sha256": "137c53fcf6e7ebdaa83bd59e2e32e2b270995c9f31c70cc10cf0ae49194ac669"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ffb3b097dc99d3b2e69b41c6fb15d3d2cb86ceee6184d09537ca2b657982165"
     }
   }
